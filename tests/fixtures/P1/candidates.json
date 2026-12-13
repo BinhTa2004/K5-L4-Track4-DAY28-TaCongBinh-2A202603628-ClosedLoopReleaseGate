@@ -1,0 +1,34 @@
+{
+  "gate_thresholds": {
+    "max_frame_drop_rate": 0.02,
+    "max_slice_regression": 0.02,
+    "min_wilson_low": 0.8,
+    "max_grid_crash_rate": 0.12,
+    "min_stress_200ms_success": 0.72,
+    "rollback_slice_delta": -0.12,
+    "rollback_crash_rate": 0.4
+  },
+  "candidates": {
+    "v2_monolith": {
+      "description": "Gói v2 nguyên khối (det-v2 chưa tối ưu + PercMLP học bắt chước)",
+      "planner": "PercMLP",
+      "det_mode": "v2",
+      "frame_drop_rate_override": null,
+      "min_slice_delta_override": null
+    },
+    "v2_dagger_only": {
+      "description": "Đã sửa planner bằng DAgger (PercMLP_plus) nhưng giữ nguyên det-v2 bị trễ và tụt nhóm khuất",
+      "planner": "PercMLP_plus",
+      "det_mode": "v2",
+      "frame_drop_rate_override": null,
+      "min_slice_delta_override": null
+    },
+    "v2_staged_patch": {
+      "description": "Bản sửa tách khối: PercMLP_plus + det-v2 đã bổ sung cảnh khuất & lượng tử hoá giảm trễ < 25 ms",
+      "planner": "PercMLP_plus",
+      "det_mode": "v2_patched",
+      "frame_drop_rate_override": 0.005,
+      "min_slice_delta_override": -0.005
+    }
+  }
+}

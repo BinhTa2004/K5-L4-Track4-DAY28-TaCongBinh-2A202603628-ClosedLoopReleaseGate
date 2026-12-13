@@ -1,0 +1,29 @@
+{
+  "valid_manifest": {
+    "run_id": "replay-p1-0417",
+    "log_sha256": "269a3b6d10fae637",
+    "code_commit": "4311979df6b9",
+    "model_sha256": "5fa5ecca101bb2a5",
+    "calib_id": "cal-campus-2026-11",
+    "seed": 8001
+  },
+  "incomplete_manifest": {
+    "run_id": "replay-p1-0417",
+    "log_sha256": "269a3b6d10fae637",
+    "model_sha256": "5fa5ecca101bb2a5",
+    "calib_id": "cal-campus-2026-11",
+    "seed": 8001
+  },
+  "v1_slice_recalls": {
+    "day_clear": 0.931,
+    "day_occluded": 0.78,
+    "night_clear": 0.726,
+    "night_rain": 0.404
+  },
+  "v2_slice_recalls": {
+    "day_clear": 0.926,
+    "day_occluded": 0.711,
+    "night_clear": 0.808,
+    "night_rain": 0.831
+  }
+}

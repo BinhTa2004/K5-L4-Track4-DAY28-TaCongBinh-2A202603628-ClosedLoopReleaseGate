@@ -1,0 +1,11 @@
+{
+  "mshv": "P2",
+  "generator_version": "t4d28-v1.0",
+  "files_sha256": {
+    "manifests.json": "31ce4fdc3a2b715e34748ed533314a5cd5824d6659edb285ced7ad412bbbd84d",
+    "replay_logs.npz": "cf63cc306e7bf9ff020cc0df414ff8d13d5b1f46e2df537aba76885307dfbc65",
+    "openloop_windows.npz": "fbe41f685f7315dca4ac612f0cf480f892885b6f5b024f74e20de042da0c200c",
+    "scenarios.npz": "f7bfd5c06445036e59afc684dde258be33867f5844a638e36baae9b7ca86bd07",
+    "candidates.json": "390e7d4b8c7834c5bc2396e16d34398525241ed297a2bc57c639d66d4c939013"
+  }
+}

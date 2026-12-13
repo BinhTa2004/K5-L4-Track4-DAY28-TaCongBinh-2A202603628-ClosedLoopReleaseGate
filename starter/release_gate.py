@@ -1,0 +1,109 @@
+"""CP5 · Cổng phát hành tự động 6 quy tắc, kiểm định suy giảm độ trễ và thiết kế lá chắn an toàn."""
+from __future__ import annotations
+
+import numpy as np
+
+
+def stress_degradation_drop(success_0ms: float, success_200ms: float) -> float:
+    """Tính mức suy giảm tỷ lệ thành công khi tăng thêm 200 ms độ trễ toàn chuỗi (Slide 96).
+
+    Giá trị DƯƠNG nghĩa là hệ thống bị tụt hiệu năng dưới áp lực độ trễ (ví dụ 0.90 -> 0.58 => drop = +0.32).
+    """
+    return float(success_200ms) - float(success_0ms)
+
+
+def evaluate_release_gate(evidence: dict, thresholds: dict) -> dict:
+    """Chấm một gói ứng viên qua cổng phát hành 6 quy tắc đã chốt trước khi đo (Slide 50, 88, 99–101).
+
+    Các trường trong `evidence`:
+        - `manifest_valid`          (bool)
+        - `replay_within_tol`       (bool)
+        - `frame_drop_rate`         (float)
+        - `min_slice_delta`         (float, ví dụ -0.07 nghĩa là có lát cắt tụt 7 điểm %)
+        - `closed_loop_wilson_low`  (float, cận dưới 95 % Wilson của tỷ lệ thành công vòng kín)
+        - `reactive_grid_crash_rate`(float, tỷ lệ ô va chạm trên lưới kịch bản với tác nhân phản ứng)
+        - `stress_200ms_success`    (float, tỷ lệ thành công vòng kín khi cộng thêm 200 ms độ trễ)
+
+    Sáu quy tắc cần kiểm tra (theo đúng tên khoá):
+        - `R1_replay_reproducible`: `manifest_valid and replay_within_tol`
+        - `R2_realtime_latency`   : `frame_drop_rate <= thresholds["max_frame_drop_rate"]`
+        - `R3_slice_non_regression`: `min_slice_delta >= -thresholds["max_slice_regression"]`
+        - `R4_closed_loop_wilson` : `closed_loop_wilson_low >= thresholds["min_wilson_low"]`
+        - `R5_scenario_grid_safety`: `reactive_grid_crash_rate <= thresholds["max_grid_crash_rate"]`
+        - `R6_latency_robustness` : `stress_200ms_success >= thresholds["min_stress_200ms_success"]`
+
+    Quy tắc ra quyết định `decision`:
+        1. `"ROLLBACK"` (chặn khẩn cấp) nếu suy giảm nghiêm trọng:
+           `min_slice_delta < thresholds["rollback_slice_delta"]` HOẶC
+           `reactive_grid_crash_rate > thresholds["rollback_crash_rate"]`.
+        2. `"PROMOTE"` nếu không rơi vào ROLLBACK và **cả 6 quy tắc đều True**.
+        3. `"HOLD"` trong các trường hợp còn lại (giữ lại để bổ sung dữ liệu / chạy bóng).
+
+    Trả về `{"passed_all": bool, "rules": dict[str, bool], "failed_rules": list[str], "decision": str}`.
+    """
+    raise NotImplementedError("TODO CP5: evaluate_release_gate")
+
+
+def choose_release_plan(candidate_reports: dict[str, dict]) -> dict:
+    """Chọn phương án phát hành từ bảng kết quả cổng của các ứng viên.
+
+    Mỗi mục `candidate_reports[name]` có dạng:
+        `{"gate": <kết quả từ evaluate_release_gate>, "closed_loop_wilson_low": float}`.
+
+    Quy tắc:
+        - Nhóm đạt cổng (`promoted`): các ứng viên có `gate["decision"] == "PROMOTE"`.
+        - Nếu có ít nhất 1 ứng viên đạt cổng: chọn ứng viên có `closed_loop_wilson_low` cao nhất
+          (nếu bằng nhau trong 1e-12 thì ưu tiên theo thứ tự chữ cái tên ứng viên), đặt `action = "PROMOTE"`.
+        - Nếu KHÔNG có ứng viên nào đạt cổng: giữ nguyên bản đang chạy `selected_candidate = "keep_v1"`,
+          đặt `action = "HOLD_ALL"`.
+
+    Trả về dict:
+        `{"selected_candidate": str, "action": str, "promoted_candidates": list[str], "blocked_candidates": list[str]}`.
+    """
+    raise NotImplementedError("TODO CP5: choose_release_plan")
+
+
+def tune_safety_shield(tuning_scenarios: list[dict], run_episode_fn) -> dict:
+    """Tinh chỉnh tham số lá chắn an toàn vòng kín `(shield_ttc_s, shield_brake)` bọc quanh `PercMLP` trên tập tuning.
+
+    Mục tiêu thực chiến: `PercMLP` bị trần phanh yếu nên va chạm ở các ca cắt ngang sát.
+    Thay vì bỏ hẳn `PercMLP`, hãy chọn cặp `(shield_ttc_s, shield_brake)` trên tập `tuning_scenarios`
+    sao cho khi chạy `run_episode_fn("PercMLP", sc, follower_mode="reactive", shield_ttc_s=ttc, shield_brake=brk)`:
+        1. Tỷ lệ va chạm (`collision_rate`) thấp nhất (lý tưởng = `0.0`).
+        2. Trong các cặp đạt `collision_rate` nhỏ nhất, tối đa hoá điểm trung bình (`mean_score`, trong đó
+           mỗi lượt không va chạm tính `progress * (0.8 ** near_misses) * (0.9 ** hard_brakes)` và va chạm = `0.0`)
+           để tránh đặt `shield_ttc_s` quá lớn làm robot phanh gắt liên tục!
+
+    Gợi ý không gian tìm kiếm: `shield_ttc_s` trong `[0.8, 1.1, 1.4, 1.8, 2.4]`, `shield_brake` trong `[1.6, 2.0, 2.3]`.
+    Trả về dict:
+        `{"shield_ttc_s": float, "shield_brake": float, "tuning_collision_rate": float, "tuning_mean_score": float}`.
+    """
+    raise NotImplementedError("TODO CP5: tune_safety_shield")
+
+
+def safe_policy_action(obs: dict) -> float:
+    """[THỬ THÁCH MỞ · CHẤM BẰNG GÓI RELEASE CUỐI BUỔI] Tự thiết kế hàm điều khiển vòng kín an toàn cho robot.
+
+    Bối cảnh thực chiến (không cho sẵn công thức hay tham số cứng):
+        Cuối buổi, giảng viên sẽ phát hành gói kịch bản ẩn (`t4d28-final-eval-pack.zip`) trên GitHub Releases
+        chứa các tình huống thực tế khắc nghiệt ngoài phân phối mẫu: mặt đường ướt giảm hiệu lực phanh, độ trễ
+        tín hiệu cao & dao động, nhiễu đo khoảng cách, rớt khung cảm biến, người đi bộ dừng đột ngột giữa đường,
+        và hành lang dài yêu cầu giữ đúng tốc độ tiến độ (không được đi bò rùa để né va chạm!).
+
+    Đầu vào `obs` (dict tại mỗi bước 0,05 s):
+        - `v_ego`        : float, vận tốc hiện tại của robot (m/s)
+        - `v_cruise`     : float, vận tốc hành trình mục tiêu (m/s)
+        - `obs_gap`      : float | None, khoảng hở đo được tới vật cản phía trước (m), `None` nếu đường trống
+        - `obs_v_lead`   : float | None, vận tốc ước lượng của vật cản phía trước (m/s)
+        - `obs_age_s`    : float, tuổi của khung cảm biến gần nhất (s; > 0 nếu vừa bị rớt khung)
+        - `est_delay_s`  : float, độ trễ hệ thống ước lượng (s)
+        - `road_wet`     : bool, True nếu mặt đường đang ướt (hiệu lực phanh thực tế bị giảm)
+        - `base_perc_cmd`: float, lệnh gia tốc mà `PercMLP` đề xuất
+
+    Đầu ra:
+        - `a_cmd` (float) trong đoạn `[-2.4, +1.0]` m/s².
+
+    Tiêu chí chấm phân bậc liên tục trên gói Release cuối buổi:
+        Không va chạm + hoàn thành tiến độ lộ trình + hạn chế suýt va (`near_miss`) và phanh giật (`hard_brake`).
+    """
+    raise NotImplementedError("TODO CP5: safe_policy_action")
