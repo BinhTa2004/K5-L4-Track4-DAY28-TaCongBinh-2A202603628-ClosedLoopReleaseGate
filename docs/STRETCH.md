@@ -4,7 +4,7 @@
 
 ## ST1 (+5 điểm) · Khoảng tin cậy Bootstrap theo cụm cảnh (Scene-Cluster Bootstrap)
 
-Khi một đoạn phố 10 giây sinh ra nhiều cửa sổ đánh giá liên tiếp, giả định độc lập của công thức nhị thức làm khoảng tin cậy hẹp giả tạo. Viết `stretch/cluster_bootstrap.py` nhóm 60 kịch bản thành 15 cụm cảnh và so sánh độ rộng khoảng tin cậy 95 % giữa *frame/episode bootstrap* và *scene-cluster bootstrap*.
+Khi một đoạn phố 10 giây sinh ra nhiều cửa sổ đánh giá liên tiếp, giả định độc lập của công thức nhị thức làm khoảng tin cậy hẹp giả tạo. Viết `stretch/cluster_bootstrap.py` nhóm 60 kịch bản thành 15 cụm cảnh và so sánh độ rộng khoảng tin cậy 95 % giữa *frame/episode bootstrap* và *scene-cluster bootstrap*. Bạn có thể tái sử dụng hàm `scene_cluster_bootstrap_ci` đã cài ở CP4.
 
 ## ST2 (+5 điểm) · Săn biên va chạm hiếm bằng Cross-Entropy Method (CEM)
 

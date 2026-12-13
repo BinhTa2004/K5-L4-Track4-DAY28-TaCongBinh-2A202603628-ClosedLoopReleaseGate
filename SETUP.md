@@ -3,7 +3,7 @@
 ## Bước 0 · Tạo fork Public
 
 1. Bấm **Fork** trên trang GitHub của repo bài lab về tài khoản cá nhân.
-2. Đặt tên theo mẫu trong [SUBMISSION.md](SUBMISSION.md) và giữ chế độ hiển thị **Public**.
+2. Ngay trên màn hình tạo fork, sửa ô **Repository name** theo mẫu trong [SUBMISSION.md](SUBMISSION.md) (dùng MSHV của bạn), rồi bấm **Create fork**. Kiểm tra nhãn **Public** cạnh tên repo.
 3. Clone bản fork về máy:
 
 ```bash
@@ -13,17 +13,37 @@ cd <ten-repo-fork>
 
 ## Bước 1 · Cài môi trường Python
 
+Cần Python `3.11`–`3.13` (tham chiếu `3.12`), không cần GPU hay Docker:
+
 ```bash
 make setup
 ```
 
-(Hoặc dùng `uv sync --locked` / `python -m venv .venv && .venv/bin/pip install --require-hashes -r requirements.lock`.)
-
-## Bước 2 · Ghi MSHV và kiểm tra preflight
+Nếu Windows không có `make`, chạy trực tiếp một trong hai cách:
 
 ```bash
-echo "20241234" > MSHV.txt
+uv sync --locked
+# hoặc dùng venv chuẩn:
+python -m venv .venv
+.venv\Scripts\python -m pip install --require-hashes -r requirements.lock
+```
+
+(macOS/Linux: thay đường dẫn cuối bằng `.venv/bin/python -m pip install --require-hashes -r requirements.lock`.)
+
+## Bước 2 · Kích hoạt môi trường, ghi MSHV và kiểm tra preflight
+
+Kích hoạt môi trường ảo (nếu bỏ qua, `python run.py ...` có thể báo `ModuleNotFoundError: No module named 'numpy'`):
+
+- macOS / Linux: `source .venv/bin/activate`
+- Windows PowerShell: `.venv\Scripts\Activate.ps1` (hoặc chạy mọi lệnh bằng `.venv\Scripts\python ...`)
+
+`MSHV.txt` chỉ chứa đúng một dòng là mã số học viên (4–20 ký tự chữ/số, không có dấu ngoặc kép). Cách ghi sau chạy được trên mọi hệ điều hành (thay `20241234` bằng MSHV của bạn), hoặc bạn tự mở tệp bằng trình soạn thảo văn bản:
+
+```bash
+python -c "open('MSHV.txt','w').write('20241234')"
 python run.py gen-data
 python run.py init-report
 python run.py preflight
 ```
+
+Khi mọi dòng đều in `ĐẠT`, môi trường đã sẵn sàng.

@@ -2,8 +2,10 @@
 
 | Triệu chứng | Nguyên nhân phổ biến | Cách khắc phục |
 |---|---|---|
-| `test_b1` báo sai tỷ lệ rớt khung | Đang so độ trễ trung bình `np.mean(lat)` thay vì đếm từng khung `lat > budget_ms` | Sửa `B1` trong `starter/replay.py` |
-| `test_b2` báo điểm va chạm khác `0.0` | Bản lỗi đang trừ `0.25` thay vì trả `0.0` khi `collided == True` | Sửa `B2` trong `starter/open_vs_closed.py` |
-| Tương quan Spearman ở `CP2` bị ngược dấu | Xếp hạng vòng kín theo thứ tự tăng dần giống L2 vòng hở | Đổi dấu `-closed_loop_scores` khi gán hạng để hạng 1 luôn là tốt nhất |
-| `scenario_grid_coverage` trả tỷ lệ > `1.0` | Đếm tổng số sự kiện `np.sum(hist)` thay vì số ô có dữ liệu `np.sum(hist > 0)` | Đếm các ô có `hist > 0` |
+| `test_b1` báo sai tỷ lệ rớt khung | Có thể còn lỗi cài sẵn `B1` trong `starter/replay.py` | Đối chiếu cách hàm gộp độ trễ với đề bài ở GUIDE; đọc `python run.py hint CP1` |
+| `test_b2` báo điểm va chạm khác `0.0` | Có thể còn lỗi cài sẵn `B2` trong `starter/open_vs_closed.py` | Kiểm tra điểm trả về khi `collided == True`; đọc `python run.py hint CP2` |
+| Tương quan Spearman ở `CP2` bị ngược dấu | Chiều "tốt" của vòng hở (L2 nhỏ hơn là tốt) và vòng kín (điểm lớn hơn là tốt) đang ngược nhau nhưng chưa được xử lý | Quy hai bên về cùng một chiều (hạng 1 luôn là tốt nhất) trước khi tính tương quan |
+| `scenario_grid_coverage` trả tỷ lệ > `1.0` | Đang đếm tổng số sự kiện thay vì số ô có ít nhất một sự kiện | Xem lại định nghĩa độ bao phủ ở GUIDE (CP3) |
 | `submit-check` báo tệp kết quả đã đổi | Đã sửa mã trong `starter/` sau khi chạy `all` | Chạy lại `python run.py all` |
+| `preflight` báo thiếu `data/my_data` hoặc lệch MSHV | Chưa chạy `gen-data` sau khi sửa `MSHV.txt` | Chạy `python run.py gen-data` |
+| `submit-check` báo tệp frozen bị sửa | Vô tình sửa tệp trong `lib/`, `tests/`, `run.py`... | Chạy `git checkout -- <đường-dẫn-tệp>` để khôi phục bản gốc |
