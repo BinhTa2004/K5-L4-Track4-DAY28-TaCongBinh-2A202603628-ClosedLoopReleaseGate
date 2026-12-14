@@ -6,11 +6,29 @@ Tiếp nối Buổi 12 (Day 27), đội phát triển đề nghị phát hành g
 1. Bộ nhận thức mới **`det-v2`** đã tăng mạnh Recall cảnh đêm mưa, nhưng nặng hơn và chưa được kiểm tra riêng trên cảnh góc tường che khuất (`day_occluded`).
 2. Bộ lập kế hoạch tốc độ học từ nhật ký **`PercMLP`** (và ứng viên **`EgoMLP`**) đạt sai số L2 vòng hở trên log thấp hơn hẳn luật an toàn `SafeRule` đang chạy ở bản `v1`.
 
-Bạn đóng vai kỹ sư kiểm định phát hành (*Release & Evaluation Engineer*) và xây dựng chuỗi đánh giá 5 bước, tương ứng với **Phiếu phát hành 7 chặng** của bài giảng: phát lại nhật ký → đối chiếu vòng hở và vòng kín → tác nhân phản ứng và lưới kịch bản → khoảng tin cậy Wilson và chẩn đoán nút thắt → cổng phát hành tự động 6 quy tắc. Chẩn đoán nút thắt dùng kỹ thuật *Oracle Substitution*: lần lượt thay từng khối bằng một khối lý tưởng để tìm khối gây lỗi chính. Lõi mô phỏng hành lang giao hàng (`lib/sim.py`) đã viết sẵn bằng NumPy và chạy dưới 2 giây trên CPU laptop.
+Bạn đóng vai kỹ sư kiểm định phát hành (*Release & Evaluation Engineer*) và xây dựng chuỗi đánh giá 5 bước, tương ứng với **Phiếu phát hành 7 chặng** của bài giảng:
+
+1. Phát lại nhật ký.
+2. Đối chiếu vòng hở và vòng kín.
+3. Tác nhân phản ứng và lưới kịch bản.
+4. Khoảng tin cậy Wilson và chẩn đoán nút thắt.
+5. Cổng phát hành tự động 6 quy tắc.
+
+Chẩn đoán nút thắt dùng kỹ thuật *Oracle Substitution* (xem bảng thuật ngữ bên dưới). Lõi mô phỏng hành lang giao hàng (`lib/sim.py`) đã viết sẵn bằng NumPy; mỗi lệnh `python run.py all` hoặc `python evaluate.py` chạy khoảng 2,5 giây trên CPU laptop (tuỳ máy).
+
+### Thuật ngữ cần biết
+
+| Thuật ngữ | Nghĩa đơn giản |
+|---|---|
+| *Oracle Substitution* | Thay từng khối của hệ thống (ví dụ nhận thức, lập kế hoạch) bằng một khối "lý tưởng" biết đáp án, rồi xem điểm tăng bao nhiêu. Khối nào thay vào mà điểm tăng nhiều nhất chính là nút thắt số 1. |
+| *Scene-Cluster Bootstrap* | Cách ước lượng khoảng tin cậy khi nhiều lượt chạy cùng thuộc một cảnh (nên giống nhau): lấy mẫu lại có hoàn lại theo **cả cảnh**, không theo từng lượt riêng lẻ. |
+| *Covariate shift* (lệch phân phối) | Dữ liệu lúc chạy thật khác dữ liệu lúc huấn luyện (ví dụ gặp cảnh góc khuất mà log ít có), nên điểm trên log không còn đúng. |
+| *Shortcut* (đường tắt) | Mô hình học một mẹo dễ nhưng không đúng bản chất (ví dụ chỉ đoán theo vận tốc cũ của robot, không nhìn vật cản): điểm trên log đẹp nhưng lái thật thì hỏng. |
+| *Shadow mode* (chạy bóng) | Chạy bản mới song song với bản đang dùng nhưng chưa cho điều khiển robot, chỉ ghi lại để so sánh trước khi quyết định phát hành. |
 
 ## Thời lượng và điểm
 
-- Thời lượng trên lớp: 180–240 phút.
+- Thời lượng trên lớp: 180–240 phút. Thời lượng từng checkpoint trong [CHECKPOINTS.md](CHECKPOINTS.md) là ước lượng cho người mới (gồm đọc tài liệu, chạy thử và điền báo cáo); riêng phần viết code thường ngắn hơn nhiều.
 - Điểm phần chính gồm **70 điểm máy chấm (D)** và **30 điểm giảng viên chấm (J)**. Phần mở rộng (stretch) cộng tối đa +10 điểm; điểm cuối tối đa 100. Chi tiết tại [RUBRIC.md](RUBRIC.md).
 - Điểm D chính thức được tính bằng cách chạy lại mã `starter/`: **55 điểm** trên bộ kiểm thử ẩn và 5 gói dữ liệu ẩn `H1–H5` (có nút thắt cổ chai và phương án thắng cổng khác nhau để chống hard-code); **15 điểm** cho *thử thách mở* `safe_policy_action` (cuối `starter/release_gate.py`), chấm trên gói Release Pack `E1–E5` mà giảng viên phát cuối buổi (`t4d28-final-eval-pack.zip`, không nằm trong repo này). Bạn chạy `python evaluate.py` để tự kiểm tra trên hai bộ dữ liệu kiểm thử mẫu công khai (fixture) `P1, P2`; khi đã có gói Release Pack, chạy thêm `python evaluate.py --pack <đường-dẫn-tới-tệp-zip>`.
 
@@ -54,6 +72,13 @@ python run.py gen-data              # sinh dữ liệu kiểm thử riêng vào 
 python run.py init-report           # tạo submission/REPORT.md và REFLECTION.md
 python run.py preflight             # kiểm tra môi trường
 ```
+
+Lưu ý:
+
+- **Phải kích hoạt `.venv` trước mọi lệnh `python run.py ...`**, nếu không sẽ gặp `ModuleNotFoundError: No module named 'numpy'`. Cách chắc chắn nhất là luôn gọi thẳng `.venv/bin/python run.py ...` (Windows: `.venv\Scripts\python run.py ...`). Trong shell không tương tác (script, công cụ chạy từng lệnh riêng lẻ), lệnh `source .venv/bin/activate` KHÔNG được giữ lại giữa các lệnh, nên hãy dùng cách gọi thẳng này.
+- **`init-report` và dự đoán:** sau khi chạy `init-report`, hãy điền đủ 5 dự đoán ở mục 1 của `submission/REPORT.md` TRƯỚC khi chạy `python run.py all` (dự đoán là để so với kết quả thật, điền sau sẽ mất ý nghĩa).
+- **`check CP0` chỉ kiểm tra môi trường (preflight) và 5 ô dự đoán không rỗng**; nó không đọc nội dung. Tương tự `submit-check` chỉ kiểm tra tệp nộp đủ, bằng chứng hợp lệ và báo cáo không còn ô `_(điền)_`, KHÔNG chấm nội dung báo cáo (điểm báo cáo do người chấm).
+- **CP0 là bước cài đặt và điền dự đoán, không có gợi ý (hint):** `python run.py hint CP0` chỉ in ghi chú ngắn trong [GUIDE.md](GUIDE.md); gợi ý kỹ thuật bắt đầu từ CP1.
 
 ## Các bước thực hiện
 

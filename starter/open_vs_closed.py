@@ -5,7 +5,7 @@ import numpy as np
 
 
 def closed_loop_score(episode: dict) -> float:
-    """Tính điểm lái vòng kín của một lượt chạy theo quy tắc tiến độ nhân hệ số phạt (Slide 36 & 38).
+    """Tính điểm lái vòng kín của một lượt chạy theo quy tắc tiến độ nhân hệ số phạt.
 
     Công thức:
         - Nếu `episode["collided"]` là True: điểm bằng `0.0` (nhân hệ số 0, tuyệt đối không chỉ trừ điểm!).
@@ -13,7 +13,7 @@ def closed_loop_score(episode: dict) -> float:
           `score = progress * (0.7 ** stop_line_violations) * (0.8 ** near_misses) * (0.9 ** hard_brakes)`
           với `progress` trong [0, 1].
 
-    Ví dụ (Slide 38): hoàn thành 90% lộ trình (`progress = 0.90`), vượt vạch dừng 1 lần (`stop_line_violations = 1`),
+    Ví dụ: hoàn thành 90% lộ trình (`progress = 0.90`), vượt vạch dừng 1 lần (`stop_line_violations = 1`),
     không suýt va, không phanh gắt, không va chạm -> `0.90 * 0.7 = 0.63`.
     """
     prog = float(np.clip(episode.get("progress", 0.0), 0.0, 1.0))

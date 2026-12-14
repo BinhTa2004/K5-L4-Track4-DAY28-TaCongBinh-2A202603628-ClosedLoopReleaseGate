@@ -27,6 +27,8 @@ python evaluate.py
 python run.py submit-check
 ```
 
+Lưu ý: `python run.py submit-check` chỉ kiểm tra tệp nộp đủ, bằng chứng hợp lệ và báo cáo không còn ô `_(điền)_`; nó KHÔNG chấm nội dung báo cáo (điểm báo cáo do người chấm). Dự đoán ở mục 1 của `REPORT.md` phải được điền TRƯỚC khi chạy `python run.py all`.
+
 Bước 2 — chỉ khi `python run.py submit-check` in dòng **`SẴN SÀNG NỘP`**, mới commit và push (nếu có làm phần mở rộng, thêm `stretch/` vào lệnh `git add`; nếu đã commit từng CP trước đó thì chỉ cần commit phần còn lại):
 
 ```bash

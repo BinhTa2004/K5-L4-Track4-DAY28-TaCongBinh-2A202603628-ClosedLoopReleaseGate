@@ -1,7 +1,7 @@
 """Trình mô phỏng vòng kín hành lang robot giao hàng (hộp đen cho sẵn — học viên không phải viết vật lý).
 
-Mô phỏng chuyển động dọc hành lang 20 m ở bước dt = 0.05 s (10 s = 200 bước):
-  - Robot giao hàng (ego) xuất phát ở x = 0, tốc độ v_init (1.4–2.0 m/s), đích ở x_goal = 15.0 m.
+Mô phỏng chuyển động dọc hành lang ở bước dt = 0.05 s (220 bước = 11.0 s):
+  - Robot giao hàng (ego) xuất phát ở x = 0, tốc độ v_init (1.4–2.0 m/s), đích ở x_goal = 12.5 m.
   - Vật cản phía trước (người đi bộ / xe đạp từ góc khuất) xuất hiện lúc t_cut cách mũi robot gap_cut (m),
     di chuyển cùng chiều ở tốc độ chậm v_lead (0.0–0.6 m/s).
   - Một xe đẩy/xe đạp đi phía sau robot cách gap_rear (m), chạy ở chế độ:
@@ -80,7 +80,7 @@ def run_episode(
     shield_ttc_s: float | None = None,
     shield_brake: float = 2.2,
 ) -> dict:
-    """Chạy 1 lượt mô phỏng vòng kín 10.0 s (dt = 0.05 s) và trả kết quả chi tiết."""
+    """Chạy 1 lượt mô phỏng vòng kín 11.0 s (220 bước, dt = 0.05 s) và trả kết quả chi tiết."""
     dt = 0.05
     n_steps = 220
     x_goal = 12.5

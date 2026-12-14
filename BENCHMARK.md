@@ -16,4 +16,4 @@
 Đo trên macOS arm64 (Python `3.12.15`, `numpy 2.4.6`) trên `P1, P2` và `H1–H5`:
 - **CP2:** `EgoMLP` luôn đứng hạng 1 vòng hở (`ADE ≈ 0,031 m`) nhưng rớt mạnh ở vòng kín; `PercMLP_plus` và `SafeRule` dẫn đầu vòng kín (`score ≈ 0,95–1,00`), hệ số tương quan hạng Spearman âm (`−0,60` đến `−0,20`).
 - **CP3:** Chuyển tác nhân phía sau từ `replay` sang `reactive` loại bỏ `55–60` vụ va chạm đuôi giả trên 60 kịch bản. Nhật ký tự nhiên (90 đoạn) chỉ bao phủ `45 %` số ô miền vận hành.
-- **CP4–CP5:** `Oracle Substitution` tách bạch rõ hai nhóm dữ liệu có nút thắt #1 là `perception` hoặc `planner`. Toàn bộ `python run.py all` hoàn tất trong khoảng `1,1 s`.
+- **CP4–CP5:** `Oracle Substitution` tách bạch rõ hai nhóm dữ liệu có nút thắt #1 là `perception` hoặc `planner`. Toàn bộ `python run.py all` hoàn tất trong khoảng 2,5 giây (tuỳ máy).

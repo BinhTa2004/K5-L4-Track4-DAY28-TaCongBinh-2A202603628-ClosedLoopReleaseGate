@@ -7,4 +7,4 @@
 | `matplotlib` | `3.11.2` |
 | `pytest` | `8.4.2` |
 | Kết nối mạng / API key | Không sử dụng (`conftest.py` khoá socket hoàn toàn offline) |
-| Phần cứng | CPU laptop tiêu chuẩn; `python run.py all` chạy khoảng 1,5 giây |
+| Phần cứng | CPU laptop tiêu chuẩn; `python run.py all` và `python evaluate.py` mỗi lệnh chạy khoảng 2,5 giây (tuỳ máy) |

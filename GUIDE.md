@@ -2,6 +2,10 @@
 
 Chạy `python run.py hint CP<n>` để xem gợi ý theo mốc. Tài liệu này tập trung vào tư duy kiểm định và các ca biên dễ mắc lỗi, không chép sẵn mã cài đặt.
 
+## CP0 · Cài đặt và dự đoán (không có gợi ý kỹ thuật)
+
+CP0 là bước cài đặt môi trường, ghi `MSHV.txt`, chạy `gen-data` / `init-report` và điền 5 dự đoán vào `submission/REPORT.md`; không có hàm nào cần sửa nên không có gợi ý gỡ lỗi. Lỗi thường gặp: quên kích hoạt `.venv` (hoặc gọi `.venv/bin/python run.py ...`) nên thiếu `numpy`; xem [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md). Hãy điền đủ dự đoán TRƯỚC khi chạy `python run.py all`.
+
 ## CP1 · Phát lại nhật ký (`starter/replay.py`)
 
 - **Lỗi `B1` (`realtime_drop_rate`):** Tại sao một mô hình có độ trễ trung bình 27 ms (nhỏ hơn 33,3 ms ở 30 Hz) vẫn có thể rớt 15 % số khung ở cảnh đông người? Hãy kiểm tra hàm có đang gộp trung bình trước khi so sánh ngưỡng hay không.

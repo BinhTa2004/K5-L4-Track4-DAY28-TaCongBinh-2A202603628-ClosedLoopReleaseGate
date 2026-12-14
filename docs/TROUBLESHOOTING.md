@@ -9,3 +9,4 @@
 | `submit-check` báo tệp kết quả đã đổi | Đã sửa mã trong `starter/` sau khi chạy `all` | Chạy lại `python run.py all` |
 | `preflight` báo thiếu `data/my_data` hoặc lệch MSHV | Chưa chạy `gen-data` sau khi sửa `MSHV.txt` | Chạy `python run.py gen-data` |
 | `submit-check` báo tệp frozen bị sửa | Vô tình sửa tệp trong `lib/`, `tests/`, `run.py`... | Chạy `git checkout -- <đường-dẫn-tệp>` để khôi phục bản gốc |
+| `ModuleNotFoundError: No module named 'numpy'` | Chưa kích hoạt `.venv`, hoặc shell không tương tác không giữ `source .venv/bin/activate` giữa các lệnh | Gọi thẳng `.venv/bin/python run.py ...` (Windows: `.venv\Scripts\python run.py ...`) |

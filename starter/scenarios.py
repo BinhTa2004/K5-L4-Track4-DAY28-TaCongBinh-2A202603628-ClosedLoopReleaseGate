@@ -5,7 +5,7 @@ import numpy as np
 
 
 def min_ttc(gaps_m: np.ndarray, ego_speeds: np.ndarray, lead_speeds: np.ndarray) -> float:
-    """Tính thời gian đến va chạm nhỏ nhất (minimum Time-To-Collision, giây) dọc theo một lượt chạy (Slide 60–62).
+    """Tính thời gian đến va chạm nhỏ nhất (minimum Time-To-Collision, giây) dọc theo một lượt chạy.
 
     Quy tắc:
         - Nếu mảng rỗng: trả `float("inf")`.
@@ -24,7 +24,7 @@ def scenario_grid_coverage(
     gap_bins: np.ndarray,
     speed_bins: np.ndarray,
 ) -> dict:
-    """Đo độ bao phủ miền vận hành theo số ô tham số có dữ liệu, không đếm tổng số đoạn log (Slide 59).
+    """Đo độ bao phủ miền vận hành theo số ô tham số có dữ liệu, không đếm tổng số đoạn log.
 
     Tham số:
         log_params : mảng (N, 2) gồm các cặp `(gap_m, speed_mps)` khai thác từ nhật ký.
@@ -42,7 +42,7 @@ def scenario_grid_coverage(
 
 
 def compare_agent_modes(replay_episodes: list[dict], reactive_episodes: list[dict]) -> dict:
-    """So sánh kết luận vòng kín khi xe/người phía sau phát lại cứng (replay) so với biết phản ứng (reactive — Slide 70–72).
+    """So sánh kết luận vòng kín khi xe/người phía sau phát lại cứng (replay) so với biết phản ứng (reactive).
 
     Mỗi phần tử trong danh sách là kết quả trả về từ `lib.sim.run_episode`.
     Trả về dict:
@@ -62,7 +62,7 @@ def find_failure_boundary(
     delays_ms: np.ndarray,
     run_episode_fn,
 ) -> dict:
-    """Quét lưới kịch bản 2 chiều `(delay_ms × gap_cut)` trực tiếp trên trình mô phỏng để tìm biên an toàn (Slide 64–65).
+    """Quét lưới kịch bản 2 chiều `(delay_ms × gap_cut)` trực tiếp trên trình mô phỏng để tìm biên an toàn.
 
     Với mỗi mức độ trễ `d_ms` trong `delays_ms` và mỗi khoảng hở `g` trong `gaps_grid` (đã sắp xếp tăng dần):
         Chạy `run_episode_fn(planner, {"v_init": 1.85, "t_cut": 2.0, "gap_cut": float(g), "v_lead": 0.05}, extra_delay_s=d_ms / 1000.0)`.

@@ -6,7 +6,7 @@ import numpy as np
 
 
 def rule_of_three_upper_bound(n_runs: int, alpha: float = 0.05) -> float:
-    """Cận trên tin cậy (1 - alpha) của xác suất va chạm khi chạy `n_runs` lượt độc lập đều KHÔNG va chạm (Slide 47–48).
+    """Cận trên tin cậy (1 - alpha) của xác suất va chạm khi chạy `n_runs` lượt độc lập đều KHÔNG va chạm.
 
     Công thức chính xác: `p_max = 1 - alpha ** (1 / n_runs)` (xấp xỉ `3 / n_runs` khi alpha = 0.05).
     Ví dụ: `n_runs = 30`, `alpha = 0.05` -> `p_max ≈ 0.0950` (tức vẫn có thể tới ~9,5 % va chạm, không phải 0 %!).
@@ -18,7 +18,7 @@ def rule_of_three_upper_bound(n_runs: int, alpha: float = 0.05) -> float:
 
 
 def wilson_interval(k_success: int, n_total: int, z: float = 1.96) -> tuple[float, float]:
-    """Khoảng tin cậy Wilson cho tỷ lệ thành công `k_success / n_total` (Slide 45–46).
+    """Khoảng tin cậy Wilson cho tỷ lệ thành công `k_success / n_total`.
 
     Công thức:
         denom = 1 + z^2 / N
@@ -30,7 +30,7 @@ def wilson_interval(k_success: int, n_total: int, z: float = 1.96) -> tuple[floa
 
 
 def paired_rollout_diff(v1_pass: np.ndarray, v2_pass: np.ndarray) -> dict:
-    """Lập bảng đối chiếu 2×2 khi chạy v1 và v2 trên đúng cùng N kịch bản/seed (Slide 44).
+    """Lập bảng đối chiếu 2×2 khi chạy v1 và v2 trên đúng cùng N kịch bản/seed.
 
     Trả về dict:
         - "n_pairs"          : N
@@ -45,7 +45,7 @@ def paired_rollout_diff(v1_pass: np.ndarray, v2_pass: np.ndarray) -> dict:
 
 
 def oracle_bottleneck_attribution(base_rate: float, oracle_rates: dict[str, float]) -> dict:
-    """Tìm nút thắt cổ chai lớn nhất bằng phép thay thế từng khối bằng đáp án chuẩn (Oracle Substitution — Slide 94).
+    """Tìm nút thắt cổ chai lớn nhất bằng phép thay thế từng khối bằng đáp án chuẩn (Oracle Substitution).
 
     Tham số:
         base_rate    : tỷ lệ thành công vòng kín của cấu hình gốc (ví dụ 0.62).
@@ -66,7 +66,7 @@ def scene_cluster_bootstrap_ci(
     seed: int = 0,
     alpha: float = 0.05,
 ) -> tuple[float, float]:
-    """Khoảng tin cậy Bootstrap theo cụm cảnh (Scene-Cluster Bootstrap — Slide 254 / outline mới).
+    """Khoảng tin cậy Bootstrap theo cụm cảnh (Scene-Cluster Bootstrap).
 
     Khi nhiều lượt chạy/khung đến từ cùng một cảnh đường phố (`cluster_id`), chúng không độc lập.
     Quy tắc lấy mẫu lại:

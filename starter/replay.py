@@ -9,7 +9,7 @@ REQUIRED_MANIFEST_KEYS = ("run_id", "log_sha256", "code_commit", "model_sha256",
 def realtime_drop_rate(latencies_ms: np.ndarray, budget_ms: float = 33.3) -> float:
     """Tính tỷ lệ khung hình bị rớt (vượt ngân sách chu kỳ thời gian thực, mặc định 33.3 ms ở 30 Hz).
 
-    Lưu ý (Slide 21): độ trễ trung bình 27 ms có thể vẫn dưới 33.3 ms, nhưng các khung đông người
+    Lưu ý: độ trễ trung bình 27 ms có thể vẫn dưới 33.3 ms, nhưng các khung đông người
     vọt lên 42 ms vẫn bị rớt khung khi phát theo thời gian thực!
     Ví dụ: latencies_ms = [20.0, 25.0, 40.0, 22.0] -> 1/4 khung vượt 33.3 ms -> trả về 0.25.
     """
@@ -20,7 +20,7 @@ def realtime_drop_rate(latencies_ms: np.ndarray, budget_ms: float = 33.3) -> flo
 
 
 def validate_manifest(manifest: dict) -> dict:
-    """Kiểm tra thẻ kê khai lần chạy (run manifest — Slide 16–17) có đủ 6 trường bắt buộc trong REQUIRED_MANIFEST_KEYS.
+    """Kiểm tra thẻ kê khai lần chạy (run manifest) có đủ 6 trường bắt buộc trong REQUIRED_MANIFEST_KEYS.
 
     Một trường được coi là thiếu nếu không có trong `manifest`, có giá trị `None`, hoặc là chuỗi rỗng sau `.strip()`.
     Trả về `{"valid": bool, "missing": list[str]}` (danh sách `missing` giữ đúng thứ tự trong REQUIRED_MANIFEST_KEYS).
@@ -33,7 +33,7 @@ def compare_replay_outputs(
     new_scores: np.ndarray,
     atol: float = 1e-4,
 ) -> dict:
-    """So khớp hai lần phát lại cùng nhật ký có dung sai số thực `atol` (Slide 18–20).
+    """So khớp hai lần phát lại cùng nhật ký có dung sai số thực `atol`.
 
     Trả về dict:
         - "within_tol"     : bool (True nếu mọi phần tử đều có |new - ref| <= atol).
@@ -49,7 +49,7 @@ def perception_slice_diff(
     v2_recalls: dict[str, float],
     max_regression: float = 0.02,
 ) -> dict:
-    """So sánh Recall từng lát cắt khi chỉ đổi khối nhận thức trên kho log phát lại (Slide 14–15).
+    """So sánh Recall từng lát cắt khi chỉ đổi khối nhận thức trên kho log phát lại.
 
     Trả về dict:
         - "deltas"           : dict {slice_name: float(v2 - v1)} trên các khoá chung.

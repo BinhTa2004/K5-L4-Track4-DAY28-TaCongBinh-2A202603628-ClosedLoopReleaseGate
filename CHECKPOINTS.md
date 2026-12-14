@@ -10,6 +10,8 @@
 | **CP5** | 35 phút | Sửa lỗi `B4` và cài `evaluate_release_gate`, `choose_release_plan`, `tune_safety_shield`; thử thách mở (không bắt buộc để chạy `run.py all`): `safe_policy_action` | `starter/release_gate.py` | `python run.py check CP5` → `ĐẠT` | `CP5: release gate and safety shield` |
 | **CP6** | 25 phút | Chạy `python run.py all`, hoàn thiện Phiếu phát hành trong `REPORT.md` & `REFLECTION.md`, chạy `evaluate.py` và `submit-check` | `results/*`, `submission/*` | `python run.py submit-check` → `SẴN SÀNG NỘP` | `CP6: release sheet and report` |
 
+> **Về thời lượng:** các con số trong cột "Thời lượng gợi ý" (tổng 210 phút) là thời lượng ước lượng cho người mới, đã gồm đọc tài liệu, chạy thử và điền báo cáo. Phần viết code thuần thường ngắn hơn nhiều so với con số này, đừng coi đó là mức tối thiểu phải dùng hết.
+
 ## Quy tắc khi bị chậm tiến độ
 
 - Mỗi checkpoint có bộ test độc lập (`tests/test_cp<N>_*.py`). Nếu kẹt ở một hàm quá 15 phút, chạy `python run.py hint CP<n>` để xem gợi ý.
