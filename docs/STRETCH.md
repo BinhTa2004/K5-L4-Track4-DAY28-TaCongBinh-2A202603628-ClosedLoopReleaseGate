@@ -8,4 +8,4 @@ Khi một đoạn phố 10 giây sinh ra nhiều cửa sổ đánh giá liên ti
 
 ## ST2 (+5 điểm) · Săn biên va chạm hiếm bằng Cross-Entropy Method (CEM)
 
-Viết `stretch/cem_hunter.py` tìm tổ hợp `(v_init, gap_cut, extra_delay_s)` nguy hiểm nhất làm `PercMLP_plus` xảy ra va chạm hoặc `min_ttc < 0,4 s` chỉ với ngân sách 120 lượt gọi `lib.sim.run_episode`, đối chiếu hiệu suất phát hiện lỗi với lấy mẫu Monte Carlo ngẫu nhiên đều.
+Viết `stretch/cem_hunter.py` tìm tổ hợp `(v_init, gap_cut, extra_delay_s)` nguy hiểm nhất làm `PercMLP_plus` xảy ra va chạm hoặc `min_ttc < 0,4 s` chỉ với ngân sách 120 lượt gọi `lib.sim.run_episode`, đối chiếu hiệu suất phát hiện lỗi với lấy mẫu Monte Carlo ngẫu nhiên đều. Lưu ý: ở dải `extra_delay_s` nhỏ (`≤ 0,2 s`) trục này gần như không làm đổi kết quả trên hành lang này; hãy báo cáo trung thực nếu CEM không tìm thấy ảnh hưởng của trễ, hoặc thử mở rộng dải lên `0,4–0,8 s`.

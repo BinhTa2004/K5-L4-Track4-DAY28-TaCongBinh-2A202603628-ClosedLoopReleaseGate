@@ -30,7 +30,9 @@ CP0 là bước cài đặt môi trường, ghi `MSHV.txt`, chạy `gen-data` / 
 
 ## CP5 · Cổng phát hành, độ trễ 200 ms và tinh chỉnh lá chắn an toàn (`starter/release_gate.py`)
 
-- **Lỗi `B4` (`stress_degradation_drop`):** Khi độ trễ tăng từ 0 ms lên 200 ms làm tỷ lệ thành công giảm từ 0,90 xuống 0,58, mức suy giảm phải mang dấu dương (`+0,32`).
+> Lưu ý: ở hành lang mô phỏng này, trễ thêm `200 ms` nằm trong biên an toàn của các planner nên đường cong `latency_stress_curve` thường phẳng; quy tắc `R6` là cổng an toàn dự phòng và có thể đạt tầm thường. Hãy báo cáo đúng đường cong bạn đo được, đừng suy diễn thêm.
+
+- **Lỗi `B4` (`stress_degradation_drop`):** Khi độ trễ tăng từ 0 ms lên 200 ms làm tỷ lệ thành công giảm từ 0,90 xuống 0,58, mức suy giảm phải mang dấu dương (`+0,32`). Số `0,90 → 0,58` chỉ là số minh hoạ cho test đơn vị; đầu ra thật của lab trên dữ liệu MSHV của bạn có thể cho mức giảm bằng `0`.
 - **`evaluate_release_gate` & `choose_release_plan`:** Xét điều kiện chặn khẩn cấp `ROLLBACK` trước `PROMOTE`/`HOLD`. Nếu không có ứng viên nào đạt `PROMOTE`, bắt buộc giữ nguyên bản đang chạy (`keep_v1`, `HOLD_ALL`) — tuyệt đối không hard-code tên ứng viên.
 - **`tune_safety_shield`:** Lá chắn TTC quá nhỏ sẽ để lọt va chạm; lá chắn TTC quá lớn sẽ khiến robot phanh gắt liên tục làm tụt điểm tiến độ. Ưu tiên giảm tỷ lệ va chạm xuống thấp nhất trước; nếu nhiều bộ tham số có cùng tỷ lệ va chạm thì mới chọn bộ có điểm lái trung bình cao hơn, trên tập tuning.
 

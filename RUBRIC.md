@@ -22,7 +22,7 @@ Máy chấm chạy lại các hàm trong `starter/` trên bộ kiểm thử ẩn
 | **J1** | Dự đoán và đối chiếu | **5** | Điền đủ 5 dự đoán, có đối chiếu kết quả | Giải thích rõ cơ chế vật lý/thống kê đằng sau những câu dự đoán lệch trực giác |
 | **J2** | Bẫy vòng hở vs vòng kín & Tác nhân phản ứng | **8** | Nêu đúng bảng xếp hạng và số va chạm đuôi giả | Giải thích sâu cơ chế shortcut của `EgoMLP`, giới hạn lực phanh do học bắt chước (Behavior Cloning, BC) của `PercMLP`, và vì sao replay cứng loại nhầm cả planner an toàn |
 | **J3** | Thống kê Wilson, `3/N` & Độ bao phủ kịch bản | **7** | Báo đúng khoảng Wilson, `p_max(30)` và tỷ lệ bao phủ ô | Giải thích vì sao 90 đoạn log chỉ phủ chưa tới nửa miền vận hành và ý nghĩa của 10+ cặp bất đồng (`discordant_pairs`) |
-| **J4** | Chẩn đoán Oracle & Phiếu phát hành cuối | **7** | Xác định đúng nút thắt #1 và quyết định của từng ứng viên | Đề xuất lộ trình khắc phục cụ thể (thu dữ liệu lát cắt nào, chạy thử song song ở chế độ bóng (*shadow mode*: dự đoán ngầm, chưa điều khiển robot thật) ra sao, xử lý độ trễ 200 ms thế nào) |
+| **J4** | Chẩn đoán Oracle & Phiếu phát hành cuối | **7** | Xác định đúng nút thắt #1 và quyết định của từng ứng viên | Đề xuất lộ trình khắc phục cụ thể (thu dữ liệu lát cắt nào, chạy thử song song ở chế độ bóng (*shadow mode*: dự đoán ngầm, chưa điều khiển robot thật) ra sao; mô tả đúng đường cong trễ thực đo, kể cả khi nó phẳng, và nêu khi nào độ trễ truyền lệnh mới đáng lo) |
 | **J5** | Phản tư & khai báo sử dụng AI | **3** | Khai báo trung thực trong `REFLECTION.md` | Mô tả một phép kiểm chứng độc lập bằng số hoặc test |
 
 ## Bonus · Phần mở rộng (tối đa +10 điểm)

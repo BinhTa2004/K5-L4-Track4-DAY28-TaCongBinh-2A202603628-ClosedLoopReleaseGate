@@ -44,6 +44,7 @@
   - `v2_dagger_only`: quyết định = _(điền)_, các quy tắc bị chặn = _(điền)_.
   - `v2_staged_patch`: quyết định = _(điền)_, các quy tắc bị chặn = _(điền)_.
   - Phương án được chọn triển khai `selected_candidate` = _(điền)_ (`action` = _(điền)_).
+- Đường cong `latency_stress_curve` trong `results/cp5_release_gate.json` (thành công của `v1`, `v2` chưa vá và `v2` đã vá ở `0 / 100 / 200 ms`) bạn đo được là: _(điền)_. Đường cong này phẳng hay có tụt, và vì sao (gợi ý: so với độ trễ nhận diện và việc bỏ sót vật cản)? _(điền)_ Quy tắc `R6` đạt có đủ để kết luận hệ thống chịu được độ trễ lớn hơn không? _(điền)_
 - Bốn lỗi cài sẵn `B1`, `B2`, `B3`, `B4` đã sửa ở đâu và nếu để sót sẽ làm sai lệch phiếu phát hành thế nào? _(điền)_
 
 ## 6. Đối chiếu dự đoán, giải thích và lộ trình khắc phục
@@ -51,4 +52,4 @@
 - Đối chiếu 5 dự đoán ở mục 1 với kết quả sau khi chạy `python run.py all` (dự đoán nào đúng, nào lệch, và vì sao, dựa trên số đo từ dữ liệu `MSHV` của bạn): _(điền)_
 - Giải thích vì sao phát lại cứng (`replay`) có thể loại nhầm cả planner an toàn, và giới hạn lực phanh của `PercMLP` ảnh hưởng thế nào đến kết quả: _(điền)_
 - Giải thích vì sao 90 đoạn log tự nhiên chỉ phủ chưa tới nửa miền vận hành, và ý nghĩa của số cặp bất đồng (`discordant_pairs`): _(điền)_
-- Lộ trình khắc phục đề xuất trước lần phát hành tiếp theo (cần thu thêm dữ liệu lát cắt nào, chạy thử song song ở chế độ bóng *shadow mode* ra sao, xử lý độ trễ 200 ms thế nào): _(điền)_
+- Lộ trình khắc phục đề xuất trước lần phát hành tiếp theo (cần thu thêm dữ liệu lát cắt nào, chạy thử song song ở chế độ bóng *shadow mode* ra sao, và khi nào mới cần lo về độ trễ truyền lệnh): _(điền)_

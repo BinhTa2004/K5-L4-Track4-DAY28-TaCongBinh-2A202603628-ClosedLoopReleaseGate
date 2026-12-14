@@ -40,13 +40,13 @@ Chẩn đoán nút thắt dùng kỹ thuật *Oracle Substitution* (xem bảng t
 | LO2 | Đo sai số dịch chuyển trung bình (ADE, *Average Displacement Error*) ở vòng hở và điểm lái vòng kín; chứng minh bằng số hiện tượng đảo ngược thứ hạng do bẫy shortcut vận tốc (`EgoMLP`) và lệch phân phối (`PercMLP`) | CP2 (`starter/open_vs_closed.py`) |
 | LO3 | Tính thời gian tới va chạm nhỏ nhất (`min_ttc`, *Time-To-Collision*), đo độ bao phủ miền vận hành theo ô (`scenario_grid_coverage`) và tách va chạm đuôi giả do phát lại cứng khỏi tác nhân phản ứng | CP3 (`starter/scenarios.py`) |
 | LO4 | Tính khoảng tin cậy Wilson 95 %, cận trên quy tắc `3/N`, bảng đối chiếu ghép cặp 2×2 (so sánh 2 phiên bản trên cùng bộ kịch bản) và xác định khối gây nghẽn số 1 bằng **Oracle Substitution** | CP4 (`starter/diagnosis.py`) |
-| LO5 | Cài cổng phát hành 6 quy tắc (`PROMOTE / HOLD / ROLLBACK`) kèm stress-test độ trễ 200 ms để chọn phương án triển khai an toàn | CP5 (`starter/release_gate.py`) |
+| LO5 | Cài cổng phát hành 6 quy tắc (`PROMOTE / HOLD / ROLLBACK`) kèm stress-test cộng thêm độ trễ 200 ms (cổng an toàn dự phòng, xem lưu ý ở `BENCHMARK.md`) để chọn phương án triển khai an toàn | CP5 (`starter/release_gate.py`) |
 | LO6 | Dùng kiểm thử để tìm và sửa 4 lỗi kỹ thuật cài sẵn (`B1`, `B2`, `B3`, `B4`) | CP1, CP2, CP4, CP5 |
 
 ## Liên kết với các ngày khác
 
 - **Nhận từ các buổi trước:** Buổi 06 (`t4d21`) đặt nền tảng mốc thời gian và ngân sách độ trễ; Buổi 10–11 cung cấp khái niệm điều khiển vòng kín và policy học bắt chước; **Buổi 12 (`t4d27`)** bàn giao ứng viên `det-v2` đã cứu được lát cắt `night_rain`.
-- **Khép vòng toàn khoá Track 4:** Lỗi phát hiện ở cổng phát hành Buổi 13 (lát cắt `day_occluded` và độ trễ 200 ms) quay trở lại thành yêu cầu thu thập dữ liệu của Buổi 04/12 và tối ưu suy luận của Buổi 05 (*data flywheel*).
+- **Khép vòng toàn khoá Track 4:** Lỗi phát hiện ở cổng phát hành Buổi 13 (lát cắt `day_occluded` và độ trễ nhận diện của `det-v2`; mức trễ truyền lệnh thêm 200 ms chỉ là cổng dự phòng, xem `BENCHMARK.md`) quay trở lại thành yêu cầu thu thập dữ liệu của Buổi 04/12 và tối ưu suy luận của Buổi 05 (*data flywheel*).
 
 ## Đọc theo thứ tự
 
