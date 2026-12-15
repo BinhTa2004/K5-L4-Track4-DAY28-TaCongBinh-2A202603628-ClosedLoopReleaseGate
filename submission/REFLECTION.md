@@ -2,13 +2,11 @@
 
 ## 1. Khai báo sử dụng công cụ AI
 
-- **Công cụ** Codex (OpenAI).
-- **Phạm vi hỗ trợ** Đọc yêu cầu, triển khai các TODO và hai bài stretch, chạy kiểm thử, tổng hợp số đo và soạn báo cáo. Năm dự đoán được ghi trước lần chạy dữ liệu MSHV, sau khi đã xem tài liệu và kết quả trên hai bộ mẫu.
+Dùng Codex (OpenAI) để đọc đề, làm các TODO và hai bài stretch, chạy test, tổng hợp số liệu và soạn báo cáo. Các dự đoán được ghi sau khi xem P1, P2 và trước khi chạy dữ liệu MSHV.
 
 ## 2. Kiểm chứng độc lập
 
-Trong lần chạy có hỗ trợ Codex, phép đối chiếu B1 đếm trực tiếp từng giá trị `latencies_v2_ms` trong log cá nhân. Có 47/300 khung vượt 33,3 ms, tức 15,67%, khớp với `cp1_replay.json`. Phép kiểm tra này dùng dữ liệu gốc và phép đếm riêng.
+- **B1.** Đếm trực tiếp trên log cá nhân với Codex. Có 47/300 giá trị `latencies_v2_ms` vượt 33,3 ms, tức 15,67%, khớp với `cp1_replay.json`.
+- **R2.** Giữ nguyên bằng chứng của `v2_staged_patch` và chỉ đổi tỷ lệ rớt khung. Cổng trả `PROMOTE` ở 2,0000% và `HOLD` ở 2,0001%. Bộ test công khai đạt 26/26.
 
-Kiểm tra biên R2 bằng cách lấy bằng chứng của `v2_staged_patch` rồi chỉ thay tỷ lệ rớt khung. Ở 2,0000%, ứng viên vẫn `PROMOTE`. Ở 2,0001%, ứng viên chuyển thành `HOLD`. Kết quả xác nhận cổng chấp nhận đúng ngưỡng 2%. Bộ kiểm thử công khai đạt 26/26.
-
-Một giả thuyết ban đầu là DAgger làm ADE vòng hở tăng. Kết quả thực đo giảm từ 0,957988 m xuống 0,658783 m, vì vậy phần đối chiếu trong báo cáo ghi dự đoán này là sai.
+Dự đoán DAgger làm ADE tăng đã sai. Số đo giảm từ 0,957988 m xuống 0,658783 m.

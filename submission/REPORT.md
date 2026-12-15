@@ -18,9 +18,9 @@ Các dự đoán dưới đây được ghi trước lượt chạy trên dữ l
 
 ## 2. Phát lại nhật ký và kiểm toán lát cắt (CP1)
 
-Manifest lỗi thiếu `code_commit`. Thiếu trường này thì khó xác định đúng phiên bản mã để phát lại hoặc truy nguyên sự khác biệt. Bản phát lại GPU lệch tối đa 0,00004, trong dung sai 0,0001. Bản có lỗi thứ tự thông điệp lệch tối đa 0,22, với 2,67% phần tử vượt dung sai.
+Manifest lỗi thiếu `code_commit`, nên khó xác định phiên bản mã đã chạy. Bản phát lại GPU lệch tối đa 0,00004 (dung sai 0,0001). Khi thứ tự thông điệp bị sai, độ lệch lên tới 0,22 và 2,67% phần tử vượt dung sai.
 
-`det-v2` xử lý trung bình **27,13 ms** nhưng **15,67%** khung vượt ngân sách 33,3 ms. So với `det-v1`, Recall ở `night_rain` tăng **46,1 điểm phần trăm**, còn `day_occluded` giảm **7,3 điểm phần trăm**. Mức giảm ở cảnh góc khuất vượt ngưỡng 2 điểm phần trăm của cổng.
+`det-v2` mất trung bình **27,13 ms** mỗi khung. Có **47/300 khung (15,67%)** vượt 33,3 ms. Recall tăng **46,1 điểm phần trăm** ở `night_rain` và giảm **7,3 điểm phần trăm** ở `day_occluded`. Cảnh góc khuất trượt ngưỡng giảm tối đa 2 điểm phần trăm.
 
 ## 3. Vòng hở so với vòng kín (CP2)
 
@@ -32,13 +32,13 @@ Manifest lỗi thiếu `code_commit`. Thiếu trường này thì khó xác đ�
 | `PercMLP_plus` | 0,658783 | 1,000000 | 0% |
 | `PercMLP` | 0,957988 | 0,646667 | 20% |
 
-`EgoMLP` đứng đầu vòng hở. `PercMLP_plus` đứng đầu vòng kín. Tương quan hạng Spearman là **−0,20**. `EgoMLP` tận dụng đà tốc độ gần đây để dự đoán tốt đoạn log, nhưng thiếu thông tin vật cản khi tự cầm lái. Với `PercMLP`, trần phanh 0,68 m/s² phản ánh các thao tác nhẹ trong dữ liệu học bắt chước. Khi phanh muộn, robot tự đưa mình vào trạng thái khoảng hở ngắn hơn và tốc độ áp sát cao hơn, làm lệch phân phối so với lúc huấn luyện.
+`EgoMLP` dẫn đầu vòng hở, còn `PercMLP_plus` dẫn đầu vòng kín. Spearman giữa hai bảng hạng là **−0,20**. `EgoMLP` dự đoán tốt trên log vì chỉ cần bám theo tốc độ gần đây. Khi tự lái, nó thiếu thông tin về vật cản. `PercMLP` học từ các lượt phanh nhẹ và bị giới hạn ở 0,68 m/s². Gặp ca cắt ngang sát, robot vẫn chạy nhanh khi khoảng hở đã ngắn. Trạng thái đó ít xuất hiện trong dữ liệu huấn luyện.
 
 ## 4. Kịch bản và tác nhân phản ứng (CP3)
 
-- `SafeRule` có **57/60** va chạm đuôi khi xe sau phát lại cứng và **0/60** khi xe sau phản ứng. Khi robot phanh để nhường vật cản, xe phát lại giữ tốc độ trong log, còn xe phản ứng giảm tốc theo khoảng cách và tốc độ áp sát.
-- 90 đoạn log phủ **9/20 ô (45%)**. Dữ liệu tập trung ở khoảng hở rộng và tốc độ vừa, nên việc có thêm đoạn trong cùng ô vẫn để trống **11 ô**. Các tình huống khoảng hở ngắn và tốc độ cao cần được dựng thêm.
-- Trên lưới 30 biến thể cắt ngang, `PercMLP` va chạm **30/30**, `PercMLP_plus` va chạm **0/30**. Trên lưới đã thử, khoảng hở 1,4 m của `PercMLP_plus` vẫn an toàn ở cả năm mức trễ đến 300 ms. `PercMLP` vẫn va chạm ở khoảng hở lớn nhất của lưới.
+- Với `SafeRule`, phát lại cứng gây **57/60** va chạm đuôi. Khi xe sau được phép phản ứng, con số giảm còn **0/60**. Xe phát lại cứ chạy theo log khi robot phanh để nhường đường.
+- 90 đoạn log chỉ phủ **9/20 ô (45%)** vì phần lớn đoạn rơi vào vùng khoảng hở rộng, tốc độ vừa. Cần dựng thêm ca khoảng hở ngắn và tốc độ cao để bù **11 ô** trống.
+- Trên 30 ca cắt ngang, `PercMLP` va chạm **30/30**, kể cả ở khoảng hở lớn nhất đã thử. `PercMLP_plus` va chạm **0/30** và qua được ca khoảng hở 1,4 m ở cả năm mức trễ đến 300 ms.
 
 ## 5. Thống kê, chẩn đoán và phiếu phát hành (CP4–CP5)
 
@@ -48,11 +48,11 @@ Manifest lỗi thiếu `code_commit`. Thiếu trường này thì khó xác đ�
 | `v2_monolith` | 33/60 | 42,49% đến 66,91% |
 | `v2_staged_patch` | 59/60 | 91,14% đến 99,71% |
 
-Khoảng bootstrap theo cụm cảnh của `v2_staged_patch` là **95,00% đến 100,00%**. Có **10 cặp bất đồng** giữa `v1` và bản vá. Trong đó, bản vá cứu được 9 ca và làm trượt 1 ca mà `v1` đạt. Cần mở lại log của ca suy giảm đó trước khi triển khai thực tế. Với **0 va chạm trong 30 lượt độc lập**, cận trên 95% là **9,50%**.
+Khoảng bootstrap theo cụm của `v2_staged_patch` là **95,00% đến 100,00%**. Trong **10 cặp bất đồng**, bản vá cứu được 9 ca và trượt 1 ca mà `v1` qua. Cần xem lại log của ca trượt này. Với **0 va chạm trong 30 lượt độc lập**, cận trên 95% là **9,50%**.
 
-Oracle Substitution xác định **khối nhận thức** là nút thắt lớn nhất. Khi thay riêng khối này bằng oracle, tỷ lệ thành công tăng **33,33 điểm phần trăm**. Mức tăng khi thay planner là **6,67 điểm phần trăm**. Việc chỉ bỏ độ trễ nhận diện trên cấu hình gốc cho kết quả thấp hơn **6,67 điểm phần trăm** trên chính bộ ca này.
+Thử thay từng khối bằng oracle cho thấy **nhận thức** là nút thắt lớn nhất. Tỷ lệ thành công tăng **33,33 điểm phần trăm** khi thay khối nhận thức, tăng **6,67 điểm** khi thay planner và giảm **6,67 điểm** khi chỉ bỏ trễ nhận diện.
 
-Lá chắn bọc `PercMLP` dùng ngưỡng TTC **1,1 s** và độ lớn lệnh phanh **1,6 m/s²**. Trên 36 kịch bản kiểm tra tách riêng, tỷ lệ va chạm là **0/36**, điểm vòng kín trung bình là **1,00**.
+Lá chắn của `PercMLP` dùng ngưỡng TTC **1,1 s** và mức phanh **1,6 m/s²**. Kết quả trên tập kiểm tra riêng là **0/36** va chạm và điểm vòng kín trung bình **1,00**.
 
 | Ứng viên | Quyết định | Quy tắc trượt |
 |---|---|---|
@@ -60,7 +60,7 @@ Lá chắn bọc `PercMLP` dùng ngưỡng TTC **1,1 s** và độ lớn lệnh 
 | `v2_dagger_only` | `HOLD` | R2, R3, R4, R6 |
 | `v2_staged_patch` | `PROMOTE` | Đạt cả 6 quy tắc |
 
-Cổng chọn **`v2_staged_patch`** với hành động **`PROMOTE`**. Với `v2_monolith`, tỷ lệ va chạm lưới 100% vượt ngưỡng rollback 40%. `v2_dagger_only` qua được lưới nhưng vẫn dùng detector có tỷ lệ rớt khung và suy giảm Recall vượt ngưỡng.
+Cổng chọn **`v2_staged_patch`**. `v2_monolith` bị rollback vì va chạm ở 100% ô, vượt ngưỡng 40%. `v2_dagger_only` qua được lưới nhưng detector vẫn rớt nhiều khung và giảm Recall ở góc khuất.
 
 | Cấu hình thử độ trễ | 0 ms | 100 ms | 200 ms |
 |---|---:|---:|---:|
@@ -68,7 +68,7 @@ Cổng chọn **`v2_staged_patch`** với hành động **`PROMOTE`**. Với `v2
 | `v2` với detector chưa vá | 60,00% | 60,00% | 60,00% |
 | `v2` đã vá | 98,33% | 98,33% | 98,33% |
 
-Ba đường cong đều phẳng trong dải thử. Bản chưa vá đã ở 60% tại 0 ms, nên 200 ms trễ cộng thêm không giải thích mức thấp đó. Việc bỏ sót vật cản và độ trễ nhận diện nằm trong cấu hình detector; chẩn đoán oracle cho thấy việc bỏ sót là vấn đề nổi bật trên bộ dữ liệu này. R6 chỉ cung cấp bằng chứng trong phạm vi đã thử.
+Cả ba đường đều phẳng từ 0 đến 200 ms. Bản chưa vá đã chỉ đạt 60% ngay ở 0 ms. Kết quả oracle cho thấy cần ưu tiên xử lý các ca detector bỏ sót. R6 mới kiểm tra tới 200 ms.
 
 | Lỗi | Chỗ sửa | Ảnh hưởng nếu để sót |
 |---|---|---|
@@ -83,6 +83,6 @@ Ba đường cong đều phẳng trong dải thử. Bản chưa vá đã ở 60%
 2. **Đúng.** `EgoMLP` từ hạng 1 vòng hở xuống hạng 3 vòng kín, với 8/60 lượt va chạm.
 3. **Đúng.** Chuyển xe sau từ phát lại cứng sang phản ứng loại bỏ 57 va chạm đuôi của `SafeRule`.
 4. **Đúng.** Cận trên 9,50% lớn hơn mức 1% cần chứng minh.
-5. **Sai trên bộ dữ liệu này.** ADE giảm từ 0,957988 m xuống 0,658783 m. Trong mô hình mô phỏng, `PercMLP_plus` bám tốc độ hành trình khi trống và có phản ứng phanh mạnh hơn khi có vật cản. Kết quả gộp trên các cửa sổ log cho thấy ADE giảm, còn cơ chế đóng góp của mỗi loại cửa sổ cần được kiểm tra bằng cách tách nhóm.
+5. **Sai.** ADE giảm từ 0,957988 m xuống 0,658783 m. `PercMLP_plus` giữ tốc độ hành trình khi đường trống và phanh mạnh hơn khi gặp vật cản. Bài này đo ADE gộp. Có thể tách hai nhóm cửa sổ để xem nhóm nào giảm nhiều hơn.
 
-Trước lần phát hành tiếp theo, ưu tiên thu thêm cảnh `day_occluded` có người hoặc xe cắt ngang ở khoảng cách ngắn. Giữ riêng một tập `night_rain` để xác nhận mức cải thiện Recall. Chạy `v2_staged_patch` ở chế độ bóng, để `v1` tiếp tục điều khiển. Ghi nhận ca bỏ sót, thời gian xử lý từng khung và những kịch bản hai phiên bản đưa ra quyết định khác nhau. Nếu độ trễ truyền lệnh đo được thường vượt phạm vi 200 ms đã thử, mở rộng quét trễ và ghép với các ca cắt ngang sát trước khi quyết định triển khai.
+Thu thêm cảnh `day_occluded` có người hoặc xe cắt ngang sát. Giữ riêng một tập `night_rain` để kiểm tra Recall. Để `v1` tiếp tục điều khiển và chạy bản vá ở chế độ bóng. Ghi lại ca bỏ sót, thời gian xử lý mỗi khung và ca hai bản quyết định khác nhau. Nếu độ trễ đo được thường vượt 200 ms, thử lại ở mức trễ cao hơn với các ca cắt ngang sát.
