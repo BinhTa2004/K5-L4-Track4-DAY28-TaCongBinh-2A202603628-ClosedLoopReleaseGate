@@ -8,12 +8,14 @@ Mỗi bộ có 60 lượt chia thành 15 cụm theo `cluster_id`. Chạy cùng c
 |---|---:|---:|---:|---:|---:|
 | P1 | 36/60 | [0,4667; 0,7167] | 0,2500 | [0,4667; 0,7167] | 0,2500 |
 | P2 | 57/60 | [0,8833; 1,0000] | 0,1167 | [0,9000; 1,0000] | 0,1000 |
+| 2A202603628 | 36/60 | [0,4667; 0,7167] | 0,2500 | [0,4667; 0,7333] | 0,2667 |
 
-Ở P1 hai khoảng trùng nhau. Ở P2 khoảng theo cụm hẹp hơn 1,67 điểm phần trăm. Độ rộng phụ thuộc vào cách các lượt đạt và trượt phân bố trong từng cụm. Khi các lượt cùng cụm thường đạt hoặc trượt cùng nhau, lấy mẫu theo cụm giữ được sự biến động đó.
+Trên dữ liệu cá nhân, lấy mẫu theo cụm làm khoảng rộng thêm 1,67 điểm phần trăm. Ở P1 hai khoảng trùng nhau. Ở P2 khoảng theo cụm hẹp hơn 1,67 điểm phần trăm. Độ rộng phụ thuộc vào cách các lượt đạt và trượt phân bố trong từng cụm. Khi các lượt cùng cụm thường đạt hoặc trượt cùng nhau, lấy mẫu theo cụm giữ được sự biến động đó.
 
 ```bash
 python -m stretch.cluster_bootstrap --data tests/fixtures/P1
 python -m stretch.cluster_bootstrap --data tests/fixtures/P2
+python -m stretch.cluster_bootstrap --data data/my_data
 ```
 
 ## ST2 · Tìm kịch bản lỗi bằng CEM
